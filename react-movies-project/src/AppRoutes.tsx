@@ -11,6 +11,7 @@ import CrearCine from "./features/cines/componentes/CrearCine";
 import EditarCine from "./features/cines/componentes/EditarCine";
 import CrearPelicula from "./features/peliculas/componentes/CrearPelicula";
 import EditarPelicula from "./features/peliculas/componentes/EditarPelicula";
+import RutaNoEncontrada from "./features/peliculas/componentes/RutaNoEncontrada";
 
 export default function AppRoutes() {
   return (
@@ -18,20 +19,20 @@ export default function AppRoutes() {
       <Route path="/" element={<LandingPage />} />
       <Route path="/generos" element={<IndiceGeneros />} />
       <Route path="/generos/crear" element={<CrearGenero />} />
-      <Route path="/generos/editar" element={<EditarGenero />} />
+      <Route path="/generos/editar/:id" element={<EditarGenero />} />
 
       <Route path="/actores" element={<IndiceActores />} />
       <Route path="/actores/crear" element={<CrearActor />} />
-      <Route path="/actores/editar" element={<EditarActor />} />
+      <Route path="/actores/editar/:id" element={<EditarActor />} />
 
       <Route path="/cines" element={<IndiceCines />} />
       <Route path="/cines/crear" element={<CrearCine />} />
-      <Route path="/cines/editar" element={<EditarCine />} />
+      <Route path="/cines/editar:id" element={<EditarCine />} />
 
       <Route path="/peliculas/crear" element={<CrearPelicula />} />
-      <Route path="/peliculas/editar" element={<EditarPelicula />} />
+      <Route path="/peliculas/editar:id" element={<EditarPelicula />} />
 
-      <Route path="*" element={<h3>404 - Not Found</h3>} />
+      <Route path="*" element={<RutaNoEncontrada />} />
     </Routes>
   );
 }

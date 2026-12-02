@@ -1,3 +1,12 @@
+import { useParams } from "react-router";
+
 export default function EditarCine() {
-  return <h3>Editar Cine</h3>;
+  const { id } = useParams();
+
+  return (
+    <>
+      <h3>Editar Cine</h3>
+      <p> El id es {id}</p>
+    </>
+  );
 }
