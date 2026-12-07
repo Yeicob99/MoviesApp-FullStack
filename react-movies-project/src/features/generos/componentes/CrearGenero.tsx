@@ -3,18 +3,22 @@ import Boton from "../../../componentes/Boton";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import * as yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { primeraLetraMayuscula } from "../../../validaciones/Validaciones";
 
 export default function CrearGenero() {
   const {
     register,
     handleSubmit,
-    formState: { errors, isValid },
+    formState: { errors, isValid, isSubmitting },
   } = useForm<FormType>({
     resolver: yupResolver(reglasDeValidacion),
     mode: "onChange",
   });
 
-  const onSubmit: SubmitHandler<FormType> = (data) => console.log(data);
+  const onSubmit: SubmitHandler<FormType> = async (data) => {
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    console.log(data);
+  };
 
   return (
     <>
@@ -30,7 +34,7 @@ export default function CrearGenero() {
           {errors.nombre && <p className="error">{errors.nombre.message}</p>}
         </div>
         <div className="mt-2">
-          <Boton disabled={!isValid} type="submit">
+          <Boton disabled={!isValid || isSubmitting} type="submit">
             Enviar
           </Boton>
           <NavLink to="/generos" className="btn btn-secondary ms-2">
@@ -47,5 +51,8 @@ interface FormType {
 }
 
 const reglasDeValidacion = yup.object({
-  nombre: yup.string().required("El nombre es obligatorio"),
+  nombre: yup
+    .string()
+    .required("El nombre es obligatorio")
+    .test(primeraLetraMayuscula()),
 });
